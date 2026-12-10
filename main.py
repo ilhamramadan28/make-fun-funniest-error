@@ -7,6 +7,7 @@ def main():
     assert 1 <= len(ENTRY) <= 180, "entry length out of gate"
     assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "must be one sentence"
     assert len(ENTRY.split()) <= 25, "too many words"
+    assert ENTRY.startswith("ERR_"), "must start with an error code"
     assert "\n" not in ENTRY and all(ord(c) >= 32 for c in ENTRY), "no newline/control chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
